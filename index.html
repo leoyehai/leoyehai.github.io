@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Xin-Kuan Yeh — LinkedIn portfolio for the AAIF Ambassador Program. AI infrastructure and agentic platform operations in Taiwan; MCP, agentgateway, AGENTS.md. 18K+ LinkedIn followers.">
+<link rel="icon" href="data:,">
+<title>Xin-Kuan Yeh — LinkedIn portfolio for the AAIF Ambassador Program</title>
+<style>
+:root{
+  --blue:#0f62fe; --blue-dark:#0043ce; --blue-soft:#edf5ff; --blue-line:#a6c8ff;
+  --ink:#161616; --ink2:#393939; --muted:#525252; --line:#e0e0e0; --line2:#c6c6c6;
+  --bg:#ffffff; --panel:#f4f4f4; --green:#0e6027; --green-bg:#defbe6;
+  --teal:#005d5d; --teal-bg:#d9fbfb; --amber:#684e00; --amber-bg:#fcf4d6;
+  --purple:#491d8b; --purple-bg:#e8daff; --gray-bg:#e0e0e0;
+  --font:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.topbar{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);z-index:10}
+.topbar-in{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:600}
+.brand:hover{text-decoration:none}
+.mono-badge{width:36px;height:36px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:600;flex:none}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.2}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink2);font-size:14px;padding:10px 12px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--panel);text-decoration:none}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff 0,#fff 62%,var(--blue-soft) 100%)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:48px;padding:64px 0 56px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--blue-dark);letter-spacing:.02em;margin:0 0 16px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;font-weight:300;letter-spacing:-.02em;margin:0 0 8px}
+h1 strong{font-weight:600}
+.tagline{font-size:clamp(20px,3vw,28px);line-height:1.3;font-weight:400;margin:14px 0 18px;max-width:22em}
+.lede{color:var(--ink2);font-size:17px;max-width:38em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;font-size:15px;font-weight:500;border:1px solid var(--blue);background:var(--blue);color:#fff}
+.btn:hover{background:var(--blue-dark);text-decoration:none}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue-soft)}
+.hero-meta{margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
+.hero-meta a{color:var(--ink2)}
+
+/* diagram panel */
+.diagram{background:#fff;border:1px solid var(--line2);padding:22px}
+.diagram h2{font-size:13px;font-family:var(--mono);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram p{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* sections */
+section{padding:64px 0}
+section.alt{background:var(--panel)}
+.sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;margin-bottom:36px;align-items:start}
+.sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:300;letter-spacing:-.01em;margin:0;line-height:1.15}
+.sec-head h2 strong{font-weight:600}
+.sec-head p{margin:6px 0 0;color:var(--ink2);font-size:16.5px;max-width:40em}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--blue-dark);margin:0 0 10px;letter-spacing:.04em}
+
+/* filters + table */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filters button{font-family:var(--font);font-size:14px;min-height:40px;padding:8px 16px;background:#fff;border:1px solid var(--line2);color:var(--ink2);cursor:pointer;border-radius:999px}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.table-box{background:#fff;border:1px solid var(--line2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:14px 18px;border-bottom:1px solid var(--line2);background:var(--panel)}
+td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.proj{font-weight:600;white-space:nowrap}
+td.focus{color:var(--ink2)}
+td.month{font-family:var(--mono);font-size:13px;color:var(--blue-dark);white-space:nowrap;font-weight:600}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tag.building{background:var(--green-bg);color:var(--green)}
+.tag.practicing{background:var(--teal-bg);color:var(--teal)}
+.tag.evaluating{background:var(--amber-bg);color:var(--amber)}
+.tag.studying{background:var(--purple-bg);color:var(--purple)}
+.tag.watching{background:var(--gray-bg);color:var(--ink2)}
+.honest{margin-top:18px;border-left:3px solid var(--blue);background:var(--blue-soft);padding:16px 20px;color:var(--ink2);font-size:15px}
+.honest strong{color:var(--ink)}
+.count{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 12px}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.work article{background:#fff;padding:28px}
+.work article.wide{grid-column:1/-1}
+.work .num{font-family:var(--mono);font-size:13px;color:var(--blue-dark);margin:0 0 12px}
+.work h3{margin:0 0 10px;font-size:20px;font-weight:600;line-height:1.3}
+.work p{margin:0;color:var(--ink2);font-size:15.5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-family:var(--mono);font-size:13px}
+.flow span{background:var(--blue-soft);border:1px solid var(--blue-line);padding:6px 10px}
+.flow i{color:var(--muted);font-style:normal}
+
+/* principles */
+.principles{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.principles li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:24px 4px;border-bottom:1px solid var(--line)}
+.principles .n{font-family:var(--mono);font-size:15px;color:var(--blue-dark);padding-top:3px}
+.principles h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.principles p{margin:0;color:var(--ink2);max-width:46em}
+
+/* background */
+.bg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bg-card{background:#fff;border:1px solid var(--line2);padding:26px}
+.bg-card h3{margin:0 0 12px;font-size:16px;font-weight:600}
+.bg-card p{margin:0;color:var(--ink2);font-size:15px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.creds span{font-family:var(--mono);font-size:13px;border:1px solid var(--line2);padding:5px 10px;background:var(--panel)}
+
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact .kicker{color:var(--blue-line)}
+.contact h2{color:#fff}
+.contact .sec-head p{color:#c6c6c6}
+.contact-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#393939;border:1px solid #393939}
+.contact-links a{background:var(--ink);color:#fff;padding:26px;display:block;min-height:44px}
+.contact-links a:hover{background:#262626;text-decoration:none}
+.contact-links .label{font-family:var(--mono);font-size:12.5px;color:var(--blue-line);letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:10px}
+.contact-links .value{font-size:17px;font-weight:600;word-break:break-word}
+.contact-links .note{display:block;color:#a8a8a8;font-size:13.5px;margin-top:8px;font-weight:400}
+.topics{margin-top:28px;color:#c6c6c6;font-size:15.5px;max-width:52em}
+.topics strong{color:#fff}
+
+footer{padding:28px 0 40px;font-size:13.5px;color:var(--muted)}
+.foot-in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.foot-in .right{margin-left:auto;font-family:var(--mono);font-size:12.5px}
+
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:36px;padding:44px 0 44px}
+  .sec-head{grid-template-columns:1fr;gap:14px}
+  .bg-grid,.contact-links{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  nav{display:none}
+  .work{grid-template-columns:1fr}
+  .work article{padding:22px}
+  .principles li{grid-template-columns:40px minmax(0,1fr);gap:12px}
+  /* table -> stacked rows, no sideways scroll */
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{padding:16px 18px;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:0}
+  td{padding:0;border:0}
+  td.proj{white-space:normal;font-size:16.5px;margin-bottom:6px}
+  td.focus{margin-bottom:10px}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+  .foot-in .right{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <span class="mono-badge" aria-hidden="true">XY</span>
+      <span>Xin-Kuan Yeh<small>LinkedIn portfolio · AAIF Ambassador Program</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#ambassador">Ambassador</a>
+      <a href="#aaif">AAIF focus</a>
+      <a href="#work">Selected work</a>
+      <a href="#principles">Principles</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">AAIF Ambassador candidate — January 2027 intake · Taiwan</p>
+        <h1>Xin-Kuan <strong>Yeh</strong></h1>
+        <p class="tagline">Making agentic AI safe to operate in production.</p>
+        <p class="lede">I build operable AI platforms: GPU cloud operations, Kubernetes platform
+          engineering, LLM inference gateways, and MCP-based tooling — with the security,
+          observability, and human-approval controls enterprise operations actually need.
+          This is my public portfolio for the
+          <a href="https://aaif.io/learn-more-about-the-program" target="_blank" rel="noopener">AAIF Ambassador Program</a>:
+          project-based advocacy that helps developers understand, use, and contribute to
+          AAIF-hosted projects, from an enterprise operations perspective in Taiwan and the
+          Traditional Chinese developer community.</p>
+        <div class="cta">
+          <a class="btn" href="https://www.linkedin.com/in/xinkuan" target="_blank" rel="noopener">LinkedIn — /in/xinkuan · 18K+ followers</a>
+          <a class="btn ghost" href="https://aaif.io/learn-more-about-the-program" target="_blank" rel="noopener">AAIF Ambassador Program</a>
+          <a class="btn ghost" href="#ambassador">Ambassador portfolio ↓</a>
+        </div>
+        <div class="hero-meta">
+          <span>Taiwan (UTC+8) · Traditional Chinese developer community</span>
+          <a href="https://github.com/leoyehai" target="_blank" rel="noopener">GitHub — @leoyehai</a>
+          <a href="https://leoyehai.github.io/" target="_blank" rel="noopener">leoyehai.github.io</a>
+          <span>Open standards · MCP · agentgateway · AGENTS.md</span>
+        </div>
+      </div>
+
+      <div class="diagram" aria-label="How I think about agent operations">
+        <h2>Agent operations, in one picture</h2>
+        <svg viewBox="0 0 460 300" role="img" aria-label="Diagram: agents reach tools, models and data through a gateway with policy, scoped tokens, audit and human approval.">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#0f62fe"></path>
+            </marker>
+          </defs>
+          <!-- agents -->
+          <rect x="8" y="28" width="118" height="52" fill="#161616"></rect>
+          <text x="67" y="51" text-anchor="middle" fill="#fff" font-size="14" font-weight="600" font-family="inherit">Agents</text>
+          <text x="67" y="69" text-anchor="middle" fill="#c6c6c6" font-size="11">propose · prepare</text>
+          <rect x="8" y="108" width="118" height="52" fill="#f4f4f4" stroke="#c6c6c6"></rect>
+          <text x="67" y="131" text-anchor="middle" fill="#161616" font-size="14" font-weight="600">People</text>
+          <text x="67" y="149" text-anchor="middle" fill="#525252" font-size="11">approve change</text>
+          <!-- gateway -->
+          <rect x="176" y="28" width="128" height="132" fill="#edf5ff" stroke="#0f62fe" stroke-width="1.5"></rect>
+          <text x="240" y="56" text-anchor="middle" fill="#0043ce" font-size="14" font-weight="700">Gateway</text>
+          <text x="240" y="80" text-anchor="middle" fill="#393939" font-size="11.5">policy enforcement</text>
+          <text x="240" y="100" text-anchor="middle" fill="#393939" font-size="11.5">scoped tokens</text>
+          <text x="240" y="120" text-anchor="middle" fill="#393939" font-size="11.5">quota · metering</text>
+          <text x="240" y="140" text-anchor="middle" fill="#393939" font-size="11.5">audit trail</text>
+          <!-- targets -->
+          <rect x="354" y="8" width="98" height="44" fill="#fff" stroke="#c6c6c6"></rect>
+          <text x="403" y="35" text-anchor="middle" fill="#161616" font-size="13" font-weight="600">MCP tools</text>
+          <rect x="354" y="72" width="98" height="44" fill="#fff" stroke="#c6c6c6"></rect>
+          <text x="403" y="99" text-anchor="middle" fill="#161616" font-size="13" font-weight="600">Models</text>
+          <rect x="354" y="136" width="98" height="44" fill="#fff" stroke="#c6c6c6"></rect>
+          <text x="403" y="163" text-anchor="middle" fill="#161616" font-size="13" font-weight="600">GPU cloud</text>
+          <!-- arrows -->
+          <line x1="126" y1="54" x2="172" y2="72" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#arr)"></line>
+          <line x1="126" y1="134" x2="172" y2="118" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#arr)"></line>
+          <line x1="304" y1="58" x2="350" y2="34" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#arr)"></line>
+          <line x1="304" y1="94" x2="350" y2="94" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#arr)"></line>
+          <line x1="304" y1="130" x2="350" y2="154" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#arr)"></line>
+          <!-- bottom strip -->
+          <rect x="8" y="206" width="444" height="72" fill="#f4f4f4" stroke="#e0e0e0"></rect>
+          <text x="24" y="234" fill="#161616" font-size="13" font-weight="600">First screen: anomalies and next actions only.</text>
+          <text x="24" y="256" fill="#525252" font-size="12.5">Parameters stay collapsed. No fake data — real queries,</text>
+          <text x="24" y="272" fill="#525252" font-size="12.5">or an honest “not connected yet.”</text>
+        </svg>
+        <p>The demo is easy. The operations — identity, policy, cost, audit, approval — are the product.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AMBASSADOR -->
+  <section id="ambassador">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">01 · AAIF AMBASSADOR PORTFOLIO</p>
+          <h2>What I bring, and what I will <strong>ship monthly</strong></h2>
+        </div>
+        <p>The <a href="https://aaif.io/learn-more-about-the-program" target="_blank" rel="noopener">AAIF Ambassador Program</a>
+          asks for one public, project-based contribution per month. Applications are rolling,
+          with the next intake in January 2027. I am applying for that intake, and this page
+          is my application portfolio — the
+          evidence and the plan, in one place, linked from
+          <a href="https://www.linkedin.com/in/xinkuan" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+
+      <ol class="principles" aria-label="What I bring">
+        <li>
+          <span class="n">A</span>
+          <div><h3>Technical credibility in production operations</h3>
+          <p>GPU cloud, Kubernetes platforms, inference gateways, and MCP tooling run with
+            security, observability, and human-approval controls — not demo-only setups.</p></div>
+        </li>
+        <li>
+          <span class="n">B</span>
+          <div><h3>Community reach</h3>
+          <p>18K+ followers on <a href="https://www.linkedin.com/in/xinkuan" target="_blank" rel="noopener">LinkedIn</a>,
+            where I share cloud, virtualization, and agentic AI practice in English and
+            Traditional Chinese for developers in Taiwan and beyond.</p></div>
+        </li>
+        <li>
+          <span class="n">C</span>
+          <div><h3>An operator’s voice</h3>
+          <p>Most agent content shows how to build; I show how to run agents safely:
+            scoped authorization, audit trails, blast-radius control, and cost-per-token
+            visibility.</p></div>
+        </li>
+      </ol>
+
+      <p class="count" style="margin-top:36px">Monthly contribution plan — one public, project-based contribution per month</p>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr><th scope="col">Month</th><th scope="col">AAIF project</th><th scope="col">Contribution</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="month">Month 1</td><td class="proj">MCP</td><td class="focus">MCP security &amp; governance operator checklist (tutorial + LinkedIn series)</td></tr>
+            <tr><td class="month">Month 2</td><td class="proj">agentgateway</td><td class="focus">Gateway policy &amp; audit-trail walkthrough for agent / model / tool traffic</td></tr>
+            <tr><td class="month">Month 3</td><td class="proj">AGENTS.md</td><td class="focus">Production-ready AGENTS.md template for platform repositories</td></tr>
+            <tr><td class="month">Month 4</td><td class="proj">Agent Skills</td><td class="focus">Reviewable, scoped Agent Skills example with approval gates</td></tr>
+            <tr><td class="month">Month 5</td><td class="proj">OpenSandbox</td><td class="focus">Isolated agent execution lab: blast-radius control in practice</td></tr>
+            <tr><td class="month">Month 6</td><td class="proj">A2A</td><td class="focus">Agent discovery &amp; delegation demo across two platforms</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="honest">
+        <strong>Honest status:</strong> I am applying for the AAIF Ambassador Program’s January 2027
+        intake. This page is my application portfolio; it does not claim AAIF membership,
+        maintainership, or a conferred ambassador title.
+      </div>
+    </div>
+  </section>
+
+  <!-- AAIF -->
+  <section id="aaif" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">02 · AAIF FOCUS</p>
+          <h2>Building against <strong>open agent standards</strong></h2>
+        </div>
+        <p>I follow and build against the <a href="https://aaif.io" target="_blank" rel="noopener">Agentic AI Foundation (AAIF)</a>
+          ecosystem — open, vendor-neutral standards for how agents connect to tools, data, models,
+          and each other. My interest is the operations side: making agentic systems safe to run
+          in production, not just easy to demo.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter AAIF projects by status">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="building" aria-pressed="false">Building</button>
+        <button type="button" data-filter="practicing" aria-pressed="false">Practicing</button>
+        <button type="button" data-filter="evaluating" aria-pressed="false">Evaluating</button>
+        <button type="button" data-filter="studying" aria-pressed="false">Studying</button>
+        <button type="button" data-filter="watching" aria-pressed="false">Watching</button>
+      </div>
+      <p class="count" id="aaif-count" aria-live="polite">8 AAIF focus areas</p>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr><th scope="col">AAIF project</th><th scope="col">My focus</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="aaif-body">
+            <tr data-status="building">
+              <td class="proj">Model Context Protocol (MCP)</td>
+              <td class="focus">MCP hub design, tool discovery, scoped authorization, audit trails, security boundaries</td>
+              <td><span class="tag building">Building</span></td>
+            </tr>
+            <tr data-status="building">
+              <td class="proj">agentgateway</td>
+              <td class="focus">Gateway mediation for agent / model / tool traffic, policy enforcement</td>
+              <td><span class="tag building">Building</span></td>
+            </tr>
+            <tr data-status="practicing">
+              <td class="proj">AGENTS.md</td>
+              <td class="focus">Repository guidance for coding agents, AI SDLC conventions</td>
+              <td><span class="tag practicing">Practicing</span></td>
+            </tr>
+            <tr data-status="evaluating">
+              <td class="proj">Agent Skills</td>
+              <td class="focus">Reusable, reviewable agent expertise with clear scope</td>
+              <td><span class="tag evaluating">Evaluating</span></td>
+            </tr>
+            <tr data-status="evaluating">
+              <td class="proj">OpenSandbox</td>
+              <td class="focus">Isolated execution for agent workloads, blast-radius control</td>
+              <td><span class="tag evaluating">Evaluating</span></td>
+            </tr>
+            <tr data-status="studying">
+              <td class="proj">Agent2Agent (A2A)</td>
+              <td class="focus">Agent discovery, delegation, and result-sharing across platforms</td>
+              <td><span class="tag studying">Studying</span></td>
+            </tr>
+            <tr data-status="studying">
+              <td class="proj">goose</td>
+              <td class="focus">Local-first agent workflows with MCP-based integration</td>
+              <td><span class="tag studying">Studying</span></td>
+            </tr>
+            <tr data-status="watching">
+              <td class="proj">Open Responses / OpenEnv / Agent Router</td>
+              <td class="focus">Provider-neutral model APIs, agent evaluation, model + tool routing</td>
+              <td><span class="tag watching">Watching</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="honest">
+        <strong>Status is stated honestly:</strong> “building” means hands-on work in my own platforms,
+        not a claim of upstream maintainership. I am interested in contributing operations, security,
+        and documentation perspectives back to the community.
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">03 · SELECTED WORK</p>
+          <h2>Platforms built to be <strong>operated</strong></h2>
+        </div>
+        <p>Work described at the capability level — what it does and how it is run.
+          The common thread: agents and operators share one governed path to tools,
+          models, and infrastructure.</p>
+      </div>
+
+      <div class="work">
+        <article>
+          <p class="num">W-01</p>
+          <h3>GPU cloud operations platform</h3>
+          <p>Asset, tenant, cluster, and incident operations for large-scale GPU environments.
+            The first screen shows only anomalies and next actions; parameters stay collapsed
+            until an operator asks for them.</p>
+        </article>
+        <article>
+          <p class="num">W-02</p>
+          <h3>MCP-first platform hub</h3>
+          <p>Tools exposed through MCP with scoped tokens, read-only allowlists for viewers,
+            revocation, and call auditing — so an agent’s access is explicit, bounded,
+            and reviewable after the fact.</p>
+        </article>
+        <article>
+          <p class="num">W-03</p>
+          <h3>Inference gateway &amp; token economics</h3>
+          <p>Routing, API-key governance, quota, usage metering, and cost-per-token visibility
+            for LLM services. If you cannot see what a token costs, you cannot operate it.</p>
+        </article>
+        <article>
+          <p class="num">W-04</p>
+          <h3>Operations intelligence</h3>
+          <p>Ontology-driven linking of physical assets to tenants, services, and SLAs,
+            so an alert arrives with its blast radius already attached — not as a bare
+            red dot someone has to interpret at 3 a.m.</p>
+        </article>
+        <article class="wide">
+          <p class="num">W-05</p>
+          <h3>AI SDLC</h3>
+          <p>A delivery loop for agent-assisted engineering. Speed is a goal; verifiability is the rule.</p>
+          <div class="flow" aria-label="AI SDLC flow">
+            <span>intent</span><i>→</i><span>read-only plan</span><i>→</i><span>tests / invariants</span><i>→</i>
+            <span>review evidence</span><i>→</i><span>human approval</span><i>→</i><span>write-back</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principles" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">04 · PRINCIPLES</p>
+          <h2>How I decide <strong>what ships</strong></h2>
+        </div>
+        <p>Five rules that survive contact with production. They apply to dashboards,
+          gateways, and agents alike.</p>
+      </div>
+
+      <ol class="principles">
+        <li>
+          <span class="n">01</span>
+          <div><h3>No fake data</h3>
+          <p>Real queries, or an honest “not connected yet.” A plausible-looking number
+            that nobody measured is worse than an empty state.</p></div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div><h3>Simple, clear operations UI</h3>
+          <p>Anomalies and next steps first. Everything else is one deliberate click away,
+            not competing for attention on the first screen.</p></div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div><h3>Least privilege for agents</h3>
+          <p>Scoped, short-lived, auditable access. Secrets never travel through model
+            context or tool arguments.</p></div>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <div><h3>Human approval for change</h3>
+          <p>Agents propose and prepare; people approve mutations. Read-only work can be
+            autonomous — writes earn a checkpoint.</p></div>
+        </li>
+        <li>
+          <span class="n">05</span>
+          <div><h3>Open standards over lock-in</h3>
+          <p>MCP, A2A, and AGENTS.md before proprietary glue. Vendor-neutral interfaces
+            are an operations feature, not an ideology.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BACKGROUND -->
+  <section id="background">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">05 · BACKGROUND</p>
+          <h2>Operations first, <strong>then AI</strong></h2>
+        </div>
+        <p>IT project management and platform operations across cloud, virtualization,
+          data, and AI infrastructure — now applied to agentic platforms.</p>
+      </div>
+
+      <div class="bg-grid">
+        <div class="bg-card">
+          <h3>Practice</h3>
+          <p>Cloud and virtualization operations, data platforms, and AI infrastructure:
+            the unglamorous layers that decide whether an agent platform survives
+            its first incident.</p>
+        </div>
+        <div class="bg-card">
+          <h3>Credentials</h3>
+          <div class="creds" aria-label="Certifications">
+            <span>PMP</span><span>CSPO</span><span>CSM</span><span>CSD</span><span>CEH</span><span>ITIL-related</span>
+          </div>
+          <p style="margin-top:14px">Plus continuous study in generative AI and GPU infrastructure.</p>
+        </div>
+        <div class="bg-card">
+          <h3>Community</h3>
+          <p>Writing and community sharing on LinkedIn (18K+ followers), in English and
+            Traditional Chinese:
+            <a href="https://www.linkedin.com/in/xinkuan" target="_blank" rel="noopener">linkedin.com/in/xinkuan</a>.
+            Find me on GitHub as
+            <a href="https://github.com/leoyehai" target="_blank" rel="noopener">@leoyehai</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">06 · CONNECT</p>
+          <h2>Let’s talk <strong>agent operations</strong></h2>
+        </div>
+        <p>LinkedIn is the fastest way to reach me — this portfolio is linked from there for the <a href="https://aaif.io/learn-more-about-the-program" target="_blank" rel="noopener" style="color:var(--blue-line)">AAIF Ambassador Program</a>. One repository holds it all: <span style="font-family:var(--mono);font-size:14px">leoyehai/leoyehai.github.io</span>.</p>
+      </div>
+
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/xinkuan" target="_blank" rel="noopener">
+          <span class="label">LinkedIn · primary</span>
+          <span class="value">linkedin.com/in/xinkuan</span>
+          <span class="note">18K+ followers · writing, community, and direct messages.</span>
+        </a>
+        <a href="https://github.com/leoyehai" target="_blank" rel="noopener">
+          <span class="label">GitHub</span>
+          <span class="value">github.com/leoyehai</span>
+          <span class="note">Repository: leoyehai/leoyehai.github.io</span>
+        </a>
+        <a href="https://leoyehai.github.io/" target="_blank" rel="noopener">
+          <span class="label">Portfolio site</span>
+          <span class="value">leoyehai.github.io</span>
+          <span class="note">LinkedIn portfolio for the AAIF Ambassador Program</span>
+        </a>
+      </div>
+
+      <p class="topics"><strong>Topics I am happy to discuss:</strong>
+        MCP security &amp; governance · agent gateways · GPU cloud operations ·
+        inference cost optimization · AI SDLC</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> Xin-Kuan Yeh · Taiwan</span>
+    <a href="https://www.linkedin.com/in/xinkuan" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/leoyehai" target="_blank" rel="noopener">GitHub @leoyehai</a>
+    <a href="https://aaif.io" target="_blank" rel="noopener">AAIF</a>
+    <a href="https://aaif.io/learn-more-about-the-program" target="_blank" rel="noopener">Ambassador Program</a>
+    <span class="right">LinkedIn portfolio for the AAIF Ambassador Program</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var year=document.getElementById('year');
+  if(year){year.textContent=String(new Date().getFullYear());}
+  var buttons=document.querySelectorAll('.filters button');
+  var rows=document.querySelectorAll('#aaif-body tr');
+  var count=document.getElementById('aaif-count');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var f=btn.getAttribute('data-filter');
+      buttons.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+      var shown=0;
+      rows.forEach(function(row){
+        var match=(f==='all'||row.getAttribute('data-status')===f);
+        row.style.display=match?'':'none';
+        if(match){shown++;}
+      });
+      if(count){
+        count.textContent=shown+(shown===1?' AAIF focus area':' AAIF focus areas')+(f==='all'?'':' · '+f);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
