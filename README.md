@@ -48,6 +48,11 @@ month, each tied directly to an AAIF project:
 > January 2027 intake. This page is my application portfolio; it does not
 > claim AAIF membership, maintainership, or a conferred ambassador title.
 
+## Contributions
+
+- **Month 1 — MCP:** [MCP Security & Governance operator checklist](contributions/mcp-security-checklist.md)
+  — eleven security boundaries, token five-check, audit evidence chain
+
 ## AAIF focus
 
 I follow and build against the [Agentic AI Foundation (AAIF)](https://aaif.io)
